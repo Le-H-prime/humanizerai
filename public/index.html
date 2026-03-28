@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HumanizerAI — Détecteur IA & Humaniseur de texte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ── NAVBAR ─────────────────────────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <circle cx="14" cy="14" r="14" fill="url(#g1)"/>
+        <path d="M8 14c0-3.3 2.7-6 6-6s6 2.7 6 6-2.7 6-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="14" cy="14" r="2.5" fill="#fff"/>
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#4ECDC4"/></linearGradient></defs>
+      </svg>
+      <span>HumanizerAI</span>
+    </a>
+
+    <div class="nav-links">
+      <button class="nav-tab active" data-tab="humanizer">Humaniseur</button>
+      <button class="nav-tab" data-tab="detector">Détecteur IA</button>
+      <a class="nav-tab" href="#pricing">Tarifs</a>
+    </div>
+
+    <!-- logged OUT -->
+    <div class="nav-right" id="navGuest">
+      <button class="btn-outline" id="openLoginBtn">Connexion</button>
+      <button class="btn-primary btn-sm" id="openRegisterBtn">S'inscrire</button>
+    </div>
+    <!-- logged IN -->
+    <div class="nav-right nav-user hidden" id="navUser">
+      <div class="credit-badge" id="navCredits">
+        <svg viewBox="0 0 16 16" fill="currentColor" width="13"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm.75 10.5h-1.5v-5h1.5v5zm0-6.5h-1.5V3.5h1.5V5z"/></svg>
+        <span id="creditCount">—</span> crédits
+      </div>
+      <button class="btn-outline btn-sm" id="buyCreditsBtn">+ Recharger</button>
+      <div class="nav-avatar" id="navAvatar" title="Déconnexion">
+        <span id="navInitial">?</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ───────────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-inner">
+    <h1 id="hero-title">Humanisez vos textes en 1 clic</h1>
+    <p id="hero-sub">Transformez les textes générés par IA en prose naturelle et indétectable. 6 modes disponibles.</p>
+  </div>
+</section>
+
+<!-- ── MAIN TOOL ──────────────────────────────────────────────────────────── -->
+<main class="tool-wrapper">
+
+  <!-- HUMANIZER TAB -->
+  <div class="tool-card" id="tab-humanizer">
+    <div class="mode-bar">
+      <span class="mode-label">Mode :</span>
+      <div class="mode-pills" id="modePills">
+        <button class="pill active" data-mode="standard">Standard</button>
+        <button class="pill" data-mode="fluency">Fluidité</button>
+        <button class="pill" data-mode="formal">Formel</button>
+        <button class="pill" data-mode="simple">Simple</button>
+        <button class="pill" data-mode="creative">Créatif</button>
+        <button class="pill" data-mode="academic">Académique</button>
+      </div>
+    </div>
+
+    <div class="panels">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Texte original</span>
+          <div class="panel-actions">
+            <button class="icon-btn" id="pasteBtn" title="Coller">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z"/><path d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2 3 3 0 01-3 3H9a3 3 0 01-3-3z"/></svg>
+            </button>
+            <button class="icon-btn" id="clearInputBtn" title="Effacer">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+            </button>
+          </div>
+        </div>
+        <textarea id="inputText" class="text-area" placeholder="Collez votre texte ici..." spellcheck="false"></textarea>
+        <div class="panel-footer">
+          <span class="word-count" id="inputCount">0 mots</span>
+          <button class="btn-primary" id="humanizeBtn">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="15"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+            Humaniser <span class="cost-badge">5 crédits</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-divider">
+        <div class="divider-arrow" id="humanizeArrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Texte humanisé</span>
+          <div class="panel-actions">
+            <button class="icon-btn" id="copyOutputBtn" title="Copier" disabled>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M8 2a1 1 0 000 2h2a1 1 0 100-2H8z"/><path d="M3 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v6h-4.586l1.293-1.293a1 1 0 00-1.414-1.414l-3 3a1 1 0 000 1.414l3 3a1 1 0 001.414-1.414L10.414 13H15v3a2 2 0 01-2 2H5a2 2 0 01-2-2V5z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="text-area output-area" id="outputText">
+          <div class="output-placeholder">
+            <svg viewBox="0 0 48 48" fill="none" width="40"><circle cx="24" cy="24" r="22" stroke="#e2e8f0" stroke-width="2"/><path d="M16 24c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="24" r="3" fill="#cbd5e1"/></svg>
+            <p>Le texte humanisé apparaîtra ici</p>
+          </div>
+        </div>
+        <div class="panel-footer">
+          <span class="word-count" id="outputCount">0 mots</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DETECTOR TAB -->
+  <div class="tool-card hidden" id="tab-detector">
+    <div class="panels">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Texte à analyser</span>
+          <div class="panel-actions">
+            <button class="icon-btn" id="pasteBtnD" title="Coller">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z"/><path d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2 3 3 0 01-3 3H9a3 3 0 01-3-3z"/></svg>
+            </button>
+            <button class="icon-btn" id="clearDetectBtn" title="Effacer">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+            </button>
+          </div>
+        </div>
+        <textarea id="detectText" class="text-area" placeholder="Collez le texte à analyser ici..." spellcheck="false"></textarea>
+        <div class="panel-footer">
+          <span class="word-count" id="detectCount">0 mots</span>
+          <button class="btn-primary btn-detect" id="detectBtn">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="15"><path d="M9 9a2 2 0 114 0 2 2 0 01-4 0z"/><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a4 4 0 00-3.446 6.032l-2.261 2.26a1 1 0 101.414 1.415l2.261-2.261A4 4 0 1011 5z" clip-rule="evenodd"/></svg>
+            Analyser <span class="cost-badge">3 crédits</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-divider">
+        <div class="divider-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">Résultat de l'analyse</span></div>
+        <div class="output-area detect-result-area" id="detectResult">
+          <div class="output-placeholder">
+            <svg viewBox="0 0 48 48" fill="none" width="40"><circle cx="24" cy="24" r="22" stroke="#e2e8f0" stroke-width="2"/><path d="M16 24c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="24" r="3" fill="#cbd5e1"/></svg>
+            <p>Les résultats apparaîtront ici</p>
+          </div>
+        </div>
+        <div class="panel-footer"></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── PRICING ─────────────────────────────────────────────────────────────── -->
+<section class="pricing-section" id="pricing">
+  <div class="pricing-inner">
+    <h2>Tarifs simples et transparents</h2>
+    <p class="pricing-sub">Rechargez quand vous voulez. Les crédits n'expirent jamais.</p>
+    <div class="pricing-grid" id="pricingGrid">
+      <!-- Filled by JS -->
+    </div>
+    <p class="pricing-note">🎁 10 crédits offerts à l'inscription · Pas d'abonnement · Pas d'expiration</p>
+  </div>
+</section>
+
+<!-- ── FOOTER ──────────────────────────────────────────────────────────────── -->
+<footer class="footer">
+  <p>HumanizerAI — Propulsé par <strong>Claude AI</strong> · Paiements sécurisés par Stripe</p>
+</footer>
+
+<!-- ── AUTH MODAL ──────────────────────────────────────────────────────────── -->
+<div class="modal-overlay hidden" id="authModal">
+  <div class="modal-card">
+    <button class="modal-close" id="closeAuthModal">
+      <svg viewBox="0 0 20 20" fill="currentColor" width="18"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+    </button>
+
+    <div class="modal-logo">
+      <svg width="36" height="36" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="14" fill="url(#g2)"/><path d="M8 14c0-3.3 2.7-6 6-6s6 2.7 6 6-2.7 6-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="14" cy="14" r="2.5" fill="#fff"/><defs><linearGradient id="g2" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#4ECDC4"/></linearGradient></defs></svg>
+      <span>HumanizerAI</span>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-auth="login">Connexion</button>
+      <button class="auth-tab" data-auth="register">Inscription</button>
+    </div>
+
+    <!-- Login form -->
+    <form class="auth-form" id="loginForm">
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="vous@exemple.com" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label>Mot de passe</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" required />
+      </div>
+      <div class="auth-error hidden" id="loginError"></div>
+      <button type="submit" class="btn-primary btn-full">Se connecter</button>
+    </form>
+
+    <!-- Register form -->
+    <form class="auth-form hidden" id="registerForm">
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="regEmail" placeholder="vous@exemple.com" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label>Mot de passe</label>
+        <input type="password" id="regPassword" placeholder="6 caractères minimum" autocomplete="new-password" required />
+      </div>
+      <div class="auth-error hidden" id="registerError"></div>
+      <button type="submit" class="btn-primary btn-full">Créer mon compte</button>
+      <p class="auth-bonus">🎁 10 crédits offerts à l'inscription</p>
+    </form>
+  </div>
+</div>
+
+<!-- ── SUCCESS MODAL ───────────────────────────────────────────────────────── -->
+<div class="modal-overlay hidden" id="successModal">
+  <div class="modal-card modal-small">
+    <div class="success-icon">✅</div>
+    <h3>Paiement réussi !</h3>
+    <p id="successMsg">Vos crédits ont été ajoutés à votre compte.</p>
+    <button class="btn-primary btn-full" id="closeSuccessModal">Continuer</button>
+  </div>
+</div>
+
+<!-- ── LOADING OVERLAY ─────────────────────────────────────────────────────── -->
+<div class="loading-overlay hidden" id="loadingOverlay">
+  <div class="loading-card">
+    <div class="spinner"></div>
+    <p id="loadingText">Chargement...</p>
+  </div>
+</div>
+
+<!-- ── TOAST ───────────────────────────────────────────────────────────────── -->
+<div class="toast hidden" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

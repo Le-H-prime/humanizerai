@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Read(//c/Program Files/**)",
+      "Read(//c/Users/terra/AppData/Roaming/**)",
+      "Bash(export PATH=\"$PATH:/c/Program Files/nodejs\")",
+      "Bash(npm --version)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(git --version)",
+      "Bash(gh --version)",
+      "Bash(railway --version)",
+      "Bash(export PATH=\"$PATH:/c/Program Files/nodejs:/c/Users/terra/AppData/Roaming/npm\")"
+    ]
+  }
+}
